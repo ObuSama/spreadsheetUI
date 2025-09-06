@@ -1,0 +1,124 @@
+.spreadsheet-container {
+  width: 100%;
+  height: calc(100vh - 200px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.spreadsheet {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+}
+
+.spreadsheet-grid {
+  display: grid;
+  grid-template-columns: 40px repeat(20, 80px);
+  grid-template-rows: 25px repeat(100, 25px);
+  border: none;
+  background-color: white;
+}
+
+.corner-cell {
+  background-color: #e9ecef !important;
+  border-right: 1px solid #999;
+  border-bottom: 1px solid #999;
+}
+
+/* Scrollbar styling */
+.spreadsheet::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+.spreadsheet::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.spreadsheet::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 6px;
+}
+
+.spreadsheet::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.spreadsheet::-webkit-scrollbar-corner {
+  background: #f1f1f1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .spreadsheet-container {
+    height: calc(100vh - 250px);
+  }
+  
+  .spreadsheet-grid {
+    grid-template-columns: 30px repeat(20, 60px);
+    grid-template-rows: 20px repeat(100, 20px);
+  }
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  .spreadsheet-container {
+    border-color: #555;
+  }
+  
+  .spreadsheet-grid {
+    background-color: #1a1a1a;
+  }
+  
+  .corner-cell {
+    background-color: #404040 !important;
+    border-right-color: #666;
+    border-bottom-color: #666;
+  }
+  
+  .spreadsheet::-webkit-scrollbar-track {
+    background: #2a2a2a;
+  }
+  
+  .spreadsheet::-webkit-scrollbar-thumb {
+    background: #555;
+  }
+  
+  .spreadsheet::-webkit-scrollbar-thumb:hover {
+    background: #777;
+  }
+  
+  .spreadsheet::-webkit-scrollbar-corner {
+    background: #2a2a2a;
+  }
+  .sheet-tabs {
+  display: flex;
+  background-color: #f0f0f0;
+  border-bottom: 1px solid #ccc;
+}
+
+.sheet-tab {
+  padding: 8px 16px;
+  border: 1px solid #ccc;
+  background: white;
+  cursor: pointer;
+  border-bottom: none;
+}
+
+.sheet-tab.active {
+  background: #e6f3ff;
+  border-bottom: 2px solid #007acc;
+}
+
+.add-sheet-btn {
+  padding: 8px 12px;
+  background: #f8f9fa;
+  border: 1px solid #ccc;
+  cursor: pointer;
+}
+
+}
+
